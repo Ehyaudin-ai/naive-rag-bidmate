@@ -1,0 +1,50 @@
+You are an expert LangChain developer.  
+Build a **Naive RAG chatbot** in Python that satisfies the following requirements:  
+
+## Project Context
+The project is called **BidMate AI Agent**, a Naive RAG prototype to help construction firms understand and respond to tender documents.  
+It should support interactive Q&A based on a custom dataset (tender-related documents provided as text/PDF).  
+
+## Requirements
+1. **Document Ingestion**
+   - Load documents from PDF or plain text using LangChain document loaders.
+   - Apply a chunking strategy (chunk size ~500 tokens, overlap ~100).  
+
+2. **Indexing and Storage**
+   - Use OpenAI embeddings (`text-embedding-ada-002`) or HuggingFace embeddings.  
+   - Store embeddings in **ChromaDB** (default) or FAISS if simpler.  
+
+3. **Retrieval**
+   - Implement dense retrieval (from Chroma or FAISS).  
+   - Return top 3–5 most relevant chunks per query.  
+
+4. **Generation**
+   - Use an OpenAI LLM (`gpt-3.5-turbo`) via LangChain.  
+   - Implement a **PromptTemplate** that includes:
+     - User query
+     - Retrieved context
+     - Instruction: *“Answer only based on the retrieved context. If the answer is not found, say you don’t know.”*  
+
+5. **User Interaction**
+   - Provide a **simple CLI/terminal interface** where the user types a question and gets an AI-generated answer.  
+   - Example interaction:  
+     - User: “What certifications are required for this tender?”  
+     - Bot: “According to the tender document, bidders must submit ISO 9001 certification and an environmental compliance certificate.”  
+
+6. **Project Structure**
+   - `main.py` → entry point (runs the chatbot loop)  
+   - `ingest.py` → handles loading & indexing documents  
+   - `requirements.txt` → dependencies  
+   - `README.md` → project overview, setup instructions, example queries  
+
+## Deliverables
+- Complete, working code with comments.  
+- Clean project structure.  
+- Example queries in README.md.  
+
+Stretch Goals (optional, if time permits):
+- Add reranker using SentenceTransformers CrossEncoder.  
+- Add summarization mode (e.g., “Summarize this tender in 5 bullet points”).  
+- Deploy to Streamlit Cloud for demo.  
+
+Please generate the **full Python code (main.py + ingest.py)** and minimal README in Markdown.
